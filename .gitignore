@@ -1,0 +1,6 @@
+outputs/*
+!/outputs/.gitkeep
+*.log
+*.tmp
+node_modules/
+dist/

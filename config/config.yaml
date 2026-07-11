@@ -1,0 +1,225 @@
+subinfo_fields:
+  - name: subject_id
+    type: int
+    constraints:
+      min: 101
+      max: 999
+      digits: 3
+
+subinfo_mapping:
+  subject_id: 受试编号（3位）
+  Participant Information: 参与者信息
+  registration_failed: 注册失败
+  registration_successful: 注册成功
+  invalid_input: '{field} 输入无效'
+
+window:
+  size: [1280, 720]
+  units: pix
+  screen: 0
+  bg_color: white
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 60
+
+task:
+  task_name: serial_reaction_time_task
+  save_path: ./outputs/web
+  language: Chinese
+  voice_name: zh-CN-YunyangNeural
+  voice_enabled: false
+  seed_mode: same_across_sub
+  overall_seed: 42057
+  phase_order:
+    - instruction
+    - target_response
+    - error_tone
+    - rsi
+    - block_break
+    - good_bye
+  total_blocks: 15
+  total_trials: 1440
+  trial_per_block: 96
+  block_roles:
+    - training
+    - training
+    - training
+    - training
+    - training
+    - training
+    - training
+    - training
+    - training
+    - training
+    - training
+    - training
+    - transfer
+    - recovery
+    - recovery
+  conditions:
+    - training_soc1
+    - training_soc2
+    - transfer_soc1
+    - transfer_soc2
+    - recovery_soc1
+    - recovery_soc2
+  sequences:
+    soc1: '342312143241'
+    soc2: '341243142132'
+  sequence_repetitions: 8
+  transfer_block_num: 13
+  preview_enabled: true
+  preview_block_roles: [training, transfer, recovery]
+  preview_sequence_repetitions: 1
+  response_keys: [d, f, j, k]
+  key_list: [space, d, f, j, k]
+  start_key: space
+  response_timeout_s: 5.0
+  rsi_duration_s: 0.25
+  error_tone_duration_s: 0.10
+  error_tone_frequency_hz: 500
+  delta: 0.0
+
+timing:
+  response_timeout_s: 5.0
+  rsi_duration_s: 0.25
+  error_tone_duration_s: 0.10
+  post_delay_s: 0.001
+
+stimuli:
+  instruction_text:
+    type: text
+    font: SimHei
+    text: |-
+      你将完成一个按键反应任务。
+
+      屏幕中央会出现四个方框，其中一个方框里会出现黑色圆点。
+      请根据圆点的位置，尽快并准确地按下对应按键：
+
+      从左到右依次为 D、F、J、K。
+
+      请将双手的中指和食指放在这四个按键上。
+      如果按错，会听到一个短提示音。
+
+      按空格键开始。
+    color: black
+    height: 28
+    wrapWidth: 1040
+    pos: [0, 0]
+  block_break_text:
+    type: text
+    font: SimHei
+    text: |-
+      第 {block_num} / {total_blocks} 部分完成。
+
+      请短暂休息，准备好后按空格键继续。
+    color: black
+    height: 30
+    wrapWidth: 1000
+    pos: [0, 0]
+  good_bye_text:
+    type: text
+    font: SimHei
+    text: |-
+      任务结束
+
+      总试次：{trial_count}
+      正确率：{accuracy:.1%}
+      正确反应平均时：{mean_correct_rt_ms:.1f} 毫秒
+      漏答率：{timeout_rate:.1%}
+
+      总用时：{total_elapsed_min:.1f} 分钟
+
+      按空格键退出。
+    color: black
+    height: 28
+    wrapWidth: 1000
+    pos: [0, 0]
+  box_1:
+    type: rect
+    width: 140
+    height: 140
+    fillColor: white
+    lineColor: black
+    lineWidth: 3
+    pos: [-300, 0]
+  box_2:
+    type: rect
+    width: 140
+    height: 140
+    fillColor: white
+    lineColor: black
+    lineWidth: 3
+    pos: [-100, 0]
+  box_3:
+    type: rect
+    width: 140
+    height: 140
+    fillColor: white
+    lineColor: black
+    lineWidth: 3
+    pos: [100, 0]
+  box_4:
+    type: rect
+    width: 140
+    height: 140
+    fillColor: white
+    lineColor: black
+    lineWidth: 3
+    pos: [300, 0]
+  target_1:
+    type: circle
+    radius: 35
+    fillColor: black
+    lineColor: black
+    pos: [-300, 0]
+  target_2:
+    type: circle
+    radius: 35
+    fillColor: black
+    lineColor: black
+    pos: [-100, 0]
+  target_3:
+    type: circle
+    radius: 35
+    fillColor: black
+    lineColor: black
+    pos: [100, 0]
+  target_4:
+    type: circle
+    radius: 35
+    fillColor: black
+    lineColor: black
+    pos: [300, 0]
+  error_tone:
+    type: sound
+    file: assets/error_tone_500hz_100ms.wav
+
+triggers:
+  map:
+    exp_onset: 1
+    exp_end: 2
+    block_onset: 10
+    block_end: 11
+    trial_onset: 20
+    target_onset: 21
+    response_d: 31
+    response_f: 32
+    response_j: 33
+    response_k: 34
+    response_timeout: 35
+    error_tone_onset: 40
+    rsi_onset: 41
+    instruction_onset: 50
+    block_break_onset: 51
+    good_bye_onset: 52
+  driver:
+    type: serial_url
+    url: loop://
+    baudrate: 115200
+    timeout: 1
+    prefix: [1, 225, 1, 0]
+  policy:
+    strict: false
+  timing:
+    post_delay_s: 0.001

@@ -1,0 +1,21 @@
+id: H000057
+slug: serial-reaction-time-task
+title: Serial Reaction Time Task
+acquisition: behavior
+variant: html
+cognitive_domain:
+  - learning
+  - procedural_memory
+  - motor_sequence_learning
+maturity: draft
+version:
+  release_tag: v0.1.0-dev
+contracts:
+  taps: v0.2.0
+evidence:
+  - references/alignment-matrix.md
+  - references/validation-checklist.md
+maintainer: []
+runtime:
+  profile: web
+short_description: Browser companion for the SRTT, preserving counterbalanced SOC sequences, spatial D/F/J/K responses, transfer cost, recovery, and error-tone feedback.
